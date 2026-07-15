@@ -4,39 +4,42 @@ import ShoppingList from "../components/ShoppingList";
 import BudgetSummary from "../components/BudgetSummary";
 
 function ResultPage({ formData, mealPlan, onEdit }) {
-    const estimatedCost = mealPlan.ShoppingList.reduce(
-        (total, item) => total + item.price,
-        0
-    );
-    const remainingBudget = formData.budget - estimatedCost;
+  const estimatedCost = mealPlan.shoppingList.reduce(
+    (total, item) => total + item.price,
+    0
+  );
 
-    return (
-        <main>
-            <section>
-                <p>Your Weekly Plan</p>
+  const remainingBudget = Number(formData.budget) - estimatedCost;
 
-                <h1>Meal Recommendations made for you</h1>
+  return (
+    <main className="results-page">
+      <section className="results-header">
+        <p className="results-eyebrow">Your Weekly Plan</p>
 
-                <p>This sample plan uses your budget, family size, and dietary preferences.</p>
-            </section>
+        <h1>Meal recommendations made for you.</h1>
 
-            <PreferenceSummary formData={formData} onEdit={onEdit} />
-            
-            <MealPlan days={mealPlan.days} />
+        <p>
+          This sample plan uses your budget, family size, and dietary
+          preferences.
+        </p>
+      </section>
 
-            <section>
-                <ShoppingList items={mealPlan.ShoppingList} />
+      <PreferenceSummary formData={formData} onEdit={onEdit} />
 
-                <BudgetSummary
-                    budget={Number(formData.budget)}
-                    estimatedCost={estimatedCost}
-                    remainingBudget={remainingBudget}
-                    onEdit={onEdit}
-                />
-            </section>
-        </main>
-    )
-    
+      <MealPlan days={mealPlan.days} />
+
+      <section className="shopping-budget-grid">
+        <ShoppingList items={mealPlan.shoppingList} />
+
+        <BudgetSummary
+          budget={Number(formData.budget)}
+          estimatedCost={estimatedCost}
+          remainingBudget={remainingBudget}
+          onEdit={onEdit}
+        />
+      </section>
+    </main>
+  );
 }
 
 export default ResultPage;

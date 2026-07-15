@@ -1,45 +1,53 @@
 function BudgetSummary({
-    budget,
-    estimatedCost,
-    remainingBudget,
-    onEdit,
+  budget,
+  estimatedCost,
+  remainingBudget,
+  onEdit,
 }) {
+  const isWithinBudget = remainingBudget >= 0;
 
-    const isWithnBudget = remainingBudget >= 0;
+  return (
+    <aside className="budget-card">
+      <p className="results-eyebrow">Budget</p>
+      <h2>Weekly Summary</h2>
 
-    return (
-        <aside>
-            <p>Budget</p>
-            <h2> Weekly Summary</h2>
+      <div className="budget-row">
+        <span>Your Budget</span>
+        <strong>${budget}</strong>
+      </div>
 
-            <div>
-                <Span>Your Budget</Span>
-                <strong>${budget.toFixed(2)}</strong>
-            </div>
+      <div className="budget-row">
+        <span>Estimated Cost</span>
+        <strong>${estimatedCost}</strong>
+      </div>
 
-            <div>
-                <Span>Estimated Cost</Span>
-                <strong>${estimatedCost.toFixed(2)}</strong>
-            </div>
+      <div className="budget-row budget-total">
+        <span>Remaining</span>
 
-            <div>
-                <Span>Remaining Budget</Span>
-                <strong>
-                    {isWithnBudget ? "" : "-"}${Math.abs(remainingBudget).toFixed(2)}
-                </strong>
-            </div>
+        <strong
+          className={isWithinBudget ? "budget-positive" : "budget-negative"}
+        >
+          {isWithinBudget ? "" : "-"}${Math.abs(remainingBudget)}
+        </strong>
+      </div>
 
-            <div>
-                {isWithnBudget
-                    ? "You are within budget!"
-                    : "You are over budget."}
-            </div>
+      <div
+        className={
+          isWithinBudget
+            ? "budget-status"
+            : "budget-status budget-status-warning"
+        }
+      >
+        {isWithinBudget
+          ? "You are within budget."
+          : "This plan is over budget."}
+      </div>
 
-            <button type="button" onClick={onEdit}>
-                Edit Preferences
-            </button>
-        </aside>
-    )
+      <button type="button" className="edit-btn" onClick={onEdit}>
+        Edit Preferences
+      </button>
+    </aside>
+  );
 }
 
 export default BudgetSummary;
