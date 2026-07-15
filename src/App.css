@@ -1,0 +1,316 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Inter,sans-serif;
+
+    background:#faf8f5;
+
+    color:#222;
+}
+
+a{
+
+    text-decoration:none;
+
+    color:#555;
+}
+
+.navbar{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    height:80px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+}
+
+.logo{
+
+    font-size:26px;
+
+    font-weight:800;
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:40px;
+
+    font-weight:500;
+}
+
+.hero{
+
+    max-width:1200px;
+
+    height:620px;
+
+    margin:auto;
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    background-image:
+    linear-gradient(
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 252, 219, 0.35)),
+    url("./assets/hero-food.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:50px;
+}
+
+.hero-overlay{
+
+    text-align:center;
+
+    color:#ffb703;
+
+    max-width:720px;
+}
+
+.tag{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:100px;
+
+    font-size:14px;
+
+    margin-bottom:28px;
+}
+
+.hero h1{
+
+    font-size:72px;
+
+    font-weight: 600;
+
+    color: #ffb703;
+
+    line-height:1;
+
+    letter-spacing:-3px;
+
+    margin-bottom:24px;
+}
+
+.hero p{
+
+    font-size:18px;
+
+    line-height:1.5;
+
+    margin-bottom:36px;
+
+    color:rgba(68, 68, 68, 0.9);
+}
+
+.hero-button{
+
+    border:none;
+
+    padding:18px 42px;
+
+    border-radius:100px;
+
+    background:#ffb703;
+
+    color:#222;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.hero-button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+.planner{
+
+    max-width:900px;
+
+    margin:-70px auto 80px;
+}
+
+.planner-card{
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:40px;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.08);
+}
+
+.planner-header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+.planner-header h2{
+
+    font-size:34px;
+
+    margin-bottom:10px;
+}
+
+.planner-header p{
+
+    color:#777;
+}
+
+.row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:22px;
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:22px;
+}
+
+label{
+
+    margin-bottom:8px;
+
+    font-weight:700;
+
+    color:#444;
+}
+
+input,
+select{
+
+    padding:17px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f5f5f5;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+input:focus,
+select:focus{
+
+    outline:none;
+
+    background:white;
+
+    box-shadow:0 0 0 3px #ffe38b;
+}
+
+.submit-btn{
+
+    width:100%;
+
+    margin-top:10px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:100px;
+
+    background:#ffb703;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.submit-btn:hover{
+
+    background:#f4a300;
+
+    transform:translateY(-2px);
+}
+
+@media(max-width:900px){
+
+.hero{
+
+height:520px;
+
+}
+
+.hero h1{
+
+font-size:52px;
+
+}
+
+.row{
+
+grid-template-columns:1fr;
+
+}
+
+.nav-links{
+
+display:none;
+
+}
+
+}
